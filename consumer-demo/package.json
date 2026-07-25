@@ -1,0 +1,20 @@
+{
+  "name": "agentifai-consumer-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "agentifai": "agentifai dev",
+    "demo": "node src/demo.mjs",
+    "doctor": "agentifai doctor"
+  },
+  "dependencies": {
+    "@agentifai-oss/recorder": "0.1.0"
+  },
+  "devDependencies": {
+    "@agentifai-oss/cli": "0.1.0"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

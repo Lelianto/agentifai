@@ -8,6 +8,7 @@ export default tseslint.config(
       "**/.next/**",
       "**/node_modules/**",
       "apps/web/**",
+      "consumer-demo/**",
       "scripts/**",
       "eslint.config.js",
       "vitest.config.ts",

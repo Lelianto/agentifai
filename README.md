@@ -215,6 +215,9 @@ Use the [hosted inspector](https://agentifai-devtools.lelianto-eko.chatgpt.site)
 > [!NOTE]
 > The hosted inspector is a demonstration interface. A server bound to `127.0.0.1` is only reachable from your machine; do not expose local trace data publicly just to connect it to a hosted UI.
 
+For a complete no-API-key example installed from the public npm registry, see
+the [standalone package consumer demo](./consumer-demo/README.md).
+
 ## Published packages
 
 All official JavaScript packages use the public npm scope [`@agentifai-oss`](https://www.npmjs.com/org/agentifai-oss), are ESM-first, include TypeScript declarations, and currently share version `0.1.0`.
