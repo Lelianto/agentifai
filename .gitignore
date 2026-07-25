@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.next/
+.wrangler/
+.vinext/
+*.db
+*.db-shm
+*.db-wal
+.env
+.DS_Store
+coverage/
+*.tsbuildinfo

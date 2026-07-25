@@ -1,0 +1,10 @@
+{
+  "name": "@agentifai/storage-sqlite",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@agentifai/application": "0.1.0",
+    "@agentifai/domain": "0.1.0"
+  }
+}

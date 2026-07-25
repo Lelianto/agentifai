@@ -1,0 +1,5 @@
+node_modules
+dist
+.next
+.wrangler
+apps/web/package-lock.json

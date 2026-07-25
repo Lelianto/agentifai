@@ -1,0 +1,14 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/domain" },
+    { "path": "./packages/application" },
+    { "path": "./packages/recorder" },
+    { "path": "./packages/storage-sqlite" },
+    { "path": "./packages/plugin-api" },
+    { "path": "./packages/telemetry" },
+    { "path": "./plugins/openai" },
+    { "path": "./examples/openai-basic" },
+    { "path": "./apps/server" }
+  ]
+}

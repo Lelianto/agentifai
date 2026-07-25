@@ -1,0 +1,10 @@
+{
+  "name": "@agentifai/openai",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@agentifai/plugin-api": "0.1.0",
+    "@agentifai/recorder": "0.1.0"
+  }
+}

@@ -1,0 +1,22 @@
+name: Bug report
+description: Report a reproducible AgentifAI defect
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Remove secrets and personal data.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: AgentifAI and Node versions
+    validations:
+      required: true
