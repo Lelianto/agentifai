@@ -10,6 +10,7 @@ Inspect every prompt, model call, memory retrieval, tool invocation, token, erro
 [![CodeQL](https://github.com/Lelianto/agentifai/actions/workflows/codeql.yml/badge.svg)](https://github.com/Lelianto/agentifai/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-b6f36a.svg)](./LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.13-72a7ff.svg)](https://nodejs.org/)
+[![npm recorder](https://img.shields.io/npm/v/@agentifai-oss/recorder?label=%40agentifai-oss%2Frecorder&color=cb3837)](https://www.npmjs.com/package/@agentifai-oss/recorder)
 [![Plugin API](https://img.shields.io/badge/plugin_API-0.1-ad85ff.svg)](./docs/foundation/TDD.md#9-plugin-api)
 [![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-compatible-f5b64d.svg)](./docs/foundation/TDD.md#13-opentelemetry-mapping)
 
@@ -64,6 +65,21 @@ timeline + waterfall  traces + correlation  prompts + tools + memory
 | **Plugin API**               | Public adapter contract with explicit capabilities and compatibility versions  |
 | **Portable export**          | Canonical, versioned JSON sessions for analysis and migration                  |
 
+## What can you use it for?
+
+AgentifAI is useful anywhere an AI agent performs several steps and a normal application log is no longer enough to explain the result.
+
+| Use case                         | How AgentifAI helps                                                                  |
+| -------------------------------- | ------------------------------------------------------------------------------------ |
+| Debug an unreliable agent        | Reconstruct prompts, model calls, memory retrievals, tools, errors, and timing       |
+| Investigate high latency or cost | Find the slowest spans and correlate latency with tokens and estimated/provider cost |
+| Develop tools and workflows      | Inspect arguments, outputs, nested operations, and repeated tool calls               |
+| Compare agent implementations    | Normalize different providers and frameworks into the same canonical event model     |
+| Build provider integrations      | Use a versioned plugin contract instead of importing internal implementation files   |
+| Export agent telemetry           | Convert AgentifAI events into OpenTelemetry-compatible records                       |
+| Run local observability          | Store traces in a local SQLite database without provisioning a hosted backend        |
+| Create reproducible bug reports  | Export a sanitized, versioned session without rerunning destructive operations       |
+
 ## Project status
 
 AgentifAI currently implements the complete v0.1 foundation.
@@ -107,6 +123,8 @@ See the detailed [roadmap](./ROADMAP.md) and [supported providers](./SUPPORTED_P
 ## Table of contents
 
 - [Quick start](#quick-start)
+- [Published packages](#published-packages)
+- [Package access and permissions](#package-access-and-permissions)
 - [Instrument your first run](#instrument-your-first-run)
 - [Recorder API](#recorder-api)
 - [Canonical event model](#canonical-event-model)
@@ -133,7 +151,160 @@ See the detailed [roadmap](./ROADMAP.md) and [supported providers](./SUPPORTED_P
 - npm `10` or newer
 - macOS, Linux, or Windows with a Node-supported SQLite runtime
 
-### 1. Clone and install
+### 1. Start the local AgentifAI server
+
+No clone or global installation is required:
+
+```bash
+npx @agentifai-oss/cli dev
+```
+
+The server starts on `http://127.0.0.1:4319` and stores events in `.agentifai/agentifai.db`.
+
+Verify it:
+
+```bash
+curl http://127.0.0.1:4319/health/ready
+```
+
+Expected response:
+
+```json
+{
+  "status": "ready",
+  "storage": "sqlite"
+}
+```
+
+### 2. Install the recorder in your agent project
+
+```bash
+npm install @agentifai-oss/recorder
+```
+
+The package is public. Consumers do not need an npm account, organization membership, an API key, or access to this repository.
+
+### 3. Record an agent run
+
+```ts
+import { createAgentifAI } from "@agentifai-oss/recorder";
+
+const agentifai = createAgentifAI({
+  endpoint: "http://127.0.0.1:4319",
+  serviceName: "my-agent",
+});
+
+await agentifai.session({ name: "answer-question" }, async (session) => {
+  return session.span(
+    { name: "generate-answer", kind: "model" },
+    async (span) => {
+      span.record("prompt.rendered", {
+        messages: [{ role: "user", content: "Explain this repository." }],
+      });
+
+      return callYourModel();
+    },
+  );
+});
+```
+
+### 4. Open the inspector
+
+Use the [hosted inspector](https://agentifai-devtools.lelianto-eko.chatgpt.site), or run the web application from source as described in [development setup](#development).
+
+> [!NOTE]
+> The hosted inspector is a demonstration interface. A server bound to `127.0.0.1` is only reachable from your machine; do not expose local trace data publicly just to connect it to a hosted UI.
+
+## Published packages
+
+All official JavaScript packages use the public npm scope [`@agentifai-oss`](https://www.npmjs.com/org/agentifai-oss), are ESM-first, include TypeScript declarations, and currently share version `0.1.0`.
+
+| Package                                                                                        | Install                               | Use it when you need                                                      |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------- |
+| [`@agentifai-oss/recorder`](https://www.npmjs.com/package/@agentifai-oss/recorder)             | `npm i @agentifai-oss/recorder`       | The main SDK for recording sessions, spans, prompts, tools, and model use |
+| [`@agentifai-oss/cli`](https://www.npmjs.com/package/@agentifai-oss/cli)                       | `npm i -D @agentifai-oss/cli`         | Local server startup, diagnostics, session export, and version checks     |
+| [`@agentifai-oss/server`](https://www.npmjs.com/package/@agentifai-oss/server)                 | `npm i @agentifai-oss/server`         | Embedding or configuring the Fastify ingestion/query server               |
+| [`@agentifai-oss/domain`](https://www.npmjs.com/package/@agentifai-oss/domain)                 | `npm i @agentifai-oss/domain`         | Canonical event types, Zod schemas, and timeline projections              |
+| [`@agentifai-oss/plugin-api`](https://www.npmjs.com/package/@agentifai-oss/plugin-api)         | `npm i @agentifai-oss/plugin-api`     | Building provider or framework adapters against the public plugin API     |
+| [`@agentifai-oss/openai`](https://www.npmjs.com/package/@agentifai-oss/openai)                 | `npm i @agentifai-oss/openai`         | Using or studying the OpenAI reference adapter                            |
+| [`@agentifai-oss/telemetry`](https://www.npmjs.com/package/@agentifai-oss/telemetry)           | `npm i @agentifai-oss/telemetry`      | Mapping canonical events to OpenTelemetry-compatible data                 |
+| [`@agentifai-oss/storage-sqlite`](https://www.npmjs.com/package/@agentifai-oss/storage-sqlite) | `npm i @agentifai-oss/storage-sqlite` | Using the append-only SQLite event and projection store directly          |
+| [`@agentifai-oss/application`](https://www.npmjs.com/package/@agentifai-oss/application)       | `npm i @agentifai-oss/application`    | Implementing custom servers/storage using AgentifAI use cases and ports   |
+
+Most applications only need the recorder and the CLI:
+
+```bash
+npm install @agentifai-oss/recorder
+npm install --save-dev @agentifai-oss/cli
+```
+
+Then add convenient project scripts:
+
+```json
+{
+  "scripts": {
+    "agentifai": "agentifai dev",
+    "agentifai:doctor": "agentifai doctor",
+    "agentifai:export": "agentifai export"
+  }
+}
+```
+
+### CLI access
+
+Run without installing:
+
+```bash
+npx @agentifai-oss/cli dev
+```
+
+Or use a local development dependency:
+
+```bash
+npm install --save-dev @agentifai-oss/cli
+npx agentifai doctor
+```
+
+Available commands:
+
+| Command                                | Purpose                                            |
+| -------------------------------------- | -------------------------------------------------- |
+| `agentifai dev`                        | Start the local API server                         |
+| `agentifai start`                      | Start the server                                   |
+| `agentifai doctor`                     | Check Node.js, database path, and server readiness |
+| `agentifai export <session-id>`        | Export a canonical JSON session                    |
+| `agentifai version`                    | Print the installed CLI version                    |
+| `agentifai dev --host … --port …`      | Override the bind host and port                    |
+| `agentifai dev --database ./traces.db` | Override the SQLite database path                  |
+
+## Package access and permissions
+
+There are two different kinds of access:
+
+1. **Using packages.** All `@agentifai-oss/*` packages listed above are public. Anyone can install them from npm without joining the organization.
+2. **Publishing packages.** Only authorized maintainers in the npm organization can publish a new version. Regular contributors should submit pull requests and do not need npm publish access.
+
+```text
+Package consumer  ── npm install ──> public @agentifai-oss packages
+Contributor       ── pull request ─> GitHub review + CI
+Maintainer        ── approved release workflow ──> npm publish
+```
+
+Recommended organization roles:
+
+| Role                 | Recommended access                                           |
+| -------------------- | ------------------------------------------------------------ |
+| Package consumer     | Public read/install access only                              |
+| External contributor | GitHub fork and pull request                                 |
+| Project collaborator | GitHub repository role appropriate to their responsibilities |
+| Release maintainer   | npm organization team with package write access              |
+| Organization owner   | Account, membership, recovery, and release administration    |
+
+Keep the npm `owner` role limited to a small number of trusted maintainers. A large contributor community does not require broad npm publishing rights.
+
+## Development quick start
+
+To work on AgentifAI itself, clone the repository:
 
 ```bash
 git clone https://github.com/Lelianto/agentifai.git
@@ -142,7 +313,7 @@ npm install
 npm --prefix apps/web install
 ```
 
-### 2. Start the ingestion server
+Start the ingestion server:
 
 ```bash
 npm run dev
@@ -161,9 +332,7 @@ curl http://127.0.0.1:4319/health/live
 curl http://127.0.0.1:4319/health/ready
 ```
 
-### 3. Start the inspector
-
-In a second terminal:
+Start the inspector in a second terminal:
 
 ```bash
 npm run dev:web
@@ -171,9 +340,7 @@ npm run dev:web
 
 Open the local URL printed by the web development server.
 
-### 4. Send a reference trace
-
-In a third terminal:
+Send a reference trace in a third terminal:
 
 ```bash
 npm --workspace @agentifai-oss/example-openai-basic start
