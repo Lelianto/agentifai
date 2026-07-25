@@ -1,6 +1,10 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { randomBytes, randomUUID } from "node:crypto";
-import type { AgentEvent, EventPayload, EventType } from "@agentifai/domain";
+import type {
+  AgentEvent,
+  EventPayload,
+  EventType,
+} from "@agentifai-oss/domain";
 
 export type RecorderOptions = {
   endpoint?: string;
@@ -204,7 +208,7 @@ export class Recorder {
       traceId: context.traceId,
       ...(context.spanId ? { spanId: context.spanId } : {}),
       producer: {
-        id: this.options.producerId ?? "@agentifai/recorder",
+        id: this.options.producerId ?? "@agentifai-oss/recorder",
         version: this.options.producerVersion ?? "0.1.0",
         instanceId: this.instanceId,
         sequence: this.sequence++,

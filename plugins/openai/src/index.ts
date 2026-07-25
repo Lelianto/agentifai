@@ -3,7 +3,7 @@ import type {
   PluginContext,
   PluginInstance,
   PluginManifest,
-} from "@agentifai/plugin-api";
+} from "@agentifai-oss/plugin-api";
 
 export type OpenAIAdapterConfig = {
   captureInput?: boolean;
@@ -23,7 +23,7 @@ export type OpenAIResponseLike = {
 
 export class OpenAIPlugin implements AgentifAIPlugin<OpenAIAdapterConfig> {
   public readonly manifest: PluginManifest = {
-    id: "@agentifai/openai",
+    id: "@agentifai-oss/openai",
     version: "0.1.0",
     pluginApi: ">=0.1 <0.2",
     kind: ["provider"],

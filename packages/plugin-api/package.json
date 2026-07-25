@@ -1,5 +1,5 @@
 {
-  "name": "@agentifai/plugin-api",
+  "name": "@agentifai-oss/plugin-api",
   "version": "0.1.0",
   "description": "Public plugin contract for AgentifAI integrations.",
   "type": "module",
@@ -39,6 +39,6 @@
     "access": "public"
   },
   "dependencies": {
-    "@agentifai/recorder": "0.1.0"
+    "@agentifai-oss/recorder": "0.1.0"
   }
 }

@@ -368,7 +368,7 @@ Queries return `projectionRevision` and `projectedThrough`. The UI can show “p
 
 ```ts
 type PluginManifest = {
-  id: string; // e.g. "@agentifai/openai"
+  id: string; // e.g. "@agentifai-oss/openai"
   version: string;
   pluginApi: ">=0.1 <0.2";
   kind: Array<"provider" | "framework" | "transport">;

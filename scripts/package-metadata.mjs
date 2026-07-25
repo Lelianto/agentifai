@@ -1,13 +1,13 @@
 export const publicPackages = [
-  "@agentifai/domain",
-  "@agentifai/application",
-  "@agentifai/recorder",
-  "@agentifai/storage-sqlite",
-  "@agentifai/server",
-  "@agentifai/cli",
-  "@agentifai/plugin-api",
-  "@agentifai/telemetry",
-  "@agentifai/openai",
+  "@agentifai-oss/domain",
+  "@agentifai-oss/application",
+  "@agentifai-oss/recorder",
+  "@agentifai-oss/storage-sqlite",
+  "@agentifai-oss/server",
+  "@agentifai-oss/cli",
+  "@agentifai-oss/plugin-api",
+  "@agentifai-oss/telemetry",
+  "@agentifai-oss/openai",
 ];
 
 export const forbiddenTarballPatterns = [

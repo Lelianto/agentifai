@@ -5,19 +5,19 @@
   "fixed": [],
   "linked": [
     [
-      "@agentifai/application",
-      "@agentifai/cli",
-      "@agentifai/domain",
-      "@agentifai/openai",
-      "@agentifai/plugin-api",
-      "@agentifai/recorder",
-      "@agentifai/server",
-      "@agentifai/storage-sqlite",
-      "@agentifai/telemetry"
+      "@agentifai-oss/application",
+      "@agentifai-oss/cli",
+      "@agentifai-oss/domain",
+      "@agentifai-oss/openai",
+      "@agentifai-oss/plugin-api",
+      "@agentifai-oss/recorder",
+      "@agentifai-oss/server",
+      "@agentifai-oss/storage-sqlite",
+      "@agentifai-oss/telemetry"
     ]
   ],
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["@agentifai/example-openai-basic"]
+  "ignore": ["@agentifai-oss/example-openai-basic"]
 }

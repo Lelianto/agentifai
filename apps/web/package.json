@@ -1,5 +1,5 @@
 {
-  "name": "@agentifai/web",
+  "name": "@agentifai-oss/web",
   "version": "0.1.0",
   "private": true,
   "engines": {

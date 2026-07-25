@@ -1,4 +1,4 @@
-import type { AgentEvent } from "@agentifai/domain";
+import type { AgentEvent } from "@agentifai-oss/domain";
 
 export type OTelSpanLike = {
   traceId: string;

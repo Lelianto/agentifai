@@ -1,6 +1,6 @@
 # Changesets
 
-Add a changeset for every change to a public `@agentifai/*` package:
+Add a changeset for every change to a public `@agentifai-oss/*` package:
 
 ```bash
 npx changeset

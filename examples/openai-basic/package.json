@@ -1,5 +1,5 @@
 {
-  "name": "@agentifai/example-openai-basic",
+  "name": "@agentifai-oss/example-openai-basic",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -7,6 +7,6 @@
     "start": "tsx src/index.ts"
   },
   "dependencies": {
-    "@agentifai/recorder": "0.1.0"
+    "@agentifai-oss/recorder": "0.1.0"
   }
 }

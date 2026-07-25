@@ -57,7 +57,7 @@ async function startServer(commandArgs: string[]) {
     resolve(process.cwd(), ".agentifai", "agentifai.db");
 
   await mkdir(dirname(databasePath), { recursive: true });
-  const { createServer } = await import("@agentifai/server");
+  const { createServer } = await import("@agentifai-oss/server");
   const server = await createServer({
     databasePath,
     logger: commandArgs.includes("--verbose"),

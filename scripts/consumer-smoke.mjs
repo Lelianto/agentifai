@@ -42,10 +42,10 @@ await writeFile(
 
 await writeFile(
   join(temp, "smoke.mjs"),
-  `import { createAgentifAI } from "@agentifai/recorder";
-import { agentEventSchema } from "@agentifai/domain";
-import { validateManifest } from "@agentifai/plugin-api";
-import { toOpenTelemetry } from "@agentifai/telemetry";
+  `import { createAgentifAI } from "@agentifai-oss/recorder";
+import { agentEventSchema } from "@agentifai-oss/domain";
+import { validateManifest } from "@agentifai-oss/plugin-api";
+import { toOpenTelemetry } from "@agentifai-oss/telemetry";
 
 const captured = [];
 const recorder = createAgentifAI({
@@ -62,7 +62,7 @@ if (!captured.every((event) => agentEventSchema.safeParse(event).success)) {
   throw new Error("Published events failed canonical validation");
 }
 if (validateManifest({
-  id: "@agentifai/smoke",
+  id: "@agentifai-oss/smoke",
   version: "0.1.0",
   pluginApi: ">=0.1 <0.2",
   kind: ["provider"],
@@ -79,10 +79,10 @@ console.log("✓ plugin and telemetry public APIs");
 
 await writeFile(
   join(temp, "smoke.ts"),
-  `import { createAgentifAI, type RecorderOptions } from "@agentifai/recorder";
-import type { AgentEvent } from "@agentifai/domain";
-import type { AgentifAIPlugin } from "@agentifai/plugin-api";
-import { createServer } from "@agentifai/server";
+  `import { createAgentifAI, type RecorderOptions } from "@agentifai-oss/recorder";
+import type { AgentEvent } from "@agentifai-oss/domain";
+import type { AgentifAIPlugin } from "@agentifai-oss/plugin-api";
+import { createServer } from "@agentifai-oss/server";
 
 const options: RecorderOptions = { serviceName: "typed-consumer" };
 const recorder = createAgentifAI(options);
@@ -117,7 +117,7 @@ run(process.execPath, ["smoke.mjs"], temp, true);
 
 const cliPackage = JSON.parse(
   await readFile(
-    join(temp, "node_modules", "@agentifai", "cli", "package.json"),
+    join(temp, "node_modules", "@agentifai-oss", "cli", "package.json"),
     "utf8",
   ),
 );
@@ -125,7 +125,7 @@ if (cliPackage.bin?.agentifai !== "./dist/index.js")
   throw new Error("CLI bin entry is invalid");
 run(
   process.execPath,
-  ["node_modules/@agentifai/cli/dist/index.js", "version"],
+  ["node_modules/@agentifai-oss/cli/dist/index.js", "version"],
   temp,
   true,
 );
@@ -138,7 +138,7 @@ async function verifyCliServer() {
   const child = spawn(
     process.execPath,
     [
-      "node_modules/@agentifai/cli/dist/index.js",
+      "node_modules/@agentifai-oss/cli/dist/index.js",
       "start",
       "--port",
       String(port),

@@ -1,5 +1,5 @@
 {
-  "name": "@agentifai/application",
+  "name": "@agentifai-oss/application",
   "version": "0.1.0",
   "description": "Application use cases and infrastructure ports for AgentifAI.",
   "type": "module",
@@ -39,6 +39,6 @@
     "access": "public"
   },
   "dependencies": {
-    "@agentifai/domain": "0.1.0"
+    "@agentifai-oss/domain": "0.1.0"
   }
 }

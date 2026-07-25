@@ -1,13 +1,13 @@
-# @agentifai/recorder
+# @agentifai-oss/recorder
 
 TypeScript recorder SDK for AgentifAI.
 
 ```bash
-npm install @agentifai/recorder
+npm install @agentifai-oss/recorder
 ```
 
 ```ts
-import { createAgentifAI } from "@agentifai/recorder";
+import { createAgentifAI } from "@agentifai-oss/recorder";
 
 const agentifai = createAgentifAI({
   endpoint: "http://127.0.0.1:4319",

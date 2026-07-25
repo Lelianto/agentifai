@@ -1,13 +1,13 @@
-# @agentifai/telemetry
+# @agentifai-oss/telemetry
 
 OpenTelemetry mapping boundary for canonical AgentifAI events.
 
 ```bash
-npm install @agentifai/telemetry
+npm install @agentifai-oss/telemetry
 ```
 
 ```ts
-import { toOpenTelemetry } from "@agentifai/telemetry";
+import { toOpenTelemetry } from "@agentifai-oss/telemetry";
 
 const spans = toOpenTelemetry(events);
 ```

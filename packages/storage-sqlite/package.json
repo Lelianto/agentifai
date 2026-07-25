@@ -1,5 +1,5 @@
 {
-  "name": "@agentifai/storage-sqlite",
+  "name": "@agentifai-oss/storage-sqlite",
   "version": "0.1.0",
   "description": "SQLite event and projection storage adapter for AgentifAI.",
   "type": "module",
@@ -39,8 +39,8 @@
     "access": "public"
   },
   "dependencies": {
-    "@agentifai/application": "0.1.0",
-    "@agentifai/domain": "0.1.0"
+    "@agentifai-oss/application": "0.1.0",
+    "@agentifai-oss/domain": "0.1.0"
   },
   "peerDependencies": {
     "@types/node": ">=22.13.0 <25"

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { AgentEvent } from "@agentifai/domain";
+import type { AgentEvent } from "@agentifai-oss/domain";
 import { createAgentifAI, Redactor, type Transport } from "./index.js";
 
 class MemoryTransport implements Transport {

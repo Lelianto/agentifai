@@ -1,4 +1,4 @@
-import { createAgentifAI } from "@agentifai/recorder";
+import { createAgentifAI } from "@agentifai-oss/recorder";
 
 const agentifai = createAgentifAI({
   endpoint: process.env["AGENTIFAI_ENDPOINT"] ?? "http://127.0.0.1:4319",

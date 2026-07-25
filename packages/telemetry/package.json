@@ -1,5 +1,5 @@
 {
-  "name": "@agentifai/telemetry",
+  "name": "@agentifai-oss/telemetry",
   "version": "0.1.0",
   "description": "OpenTelemetry mapping boundary for AgentifAI events.",
   "type": "module",
@@ -39,6 +39,6 @@
     "access": "public"
   },
   "dependencies": {
-    "@agentifai/domain": "0.1.0"
+    "@agentifai-oss/domain": "0.1.0"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "@agentifai/cli",
+  "name": "@agentifai-oss/cli",
   "version": "0.1.0",
   "description": "Command-line interface for running and diagnosing AgentifAI.",
   "type": "module",
@@ -41,7 +41,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@agentifai/server": "0.1.0"
+    "@agentifai-oss/server": "0.1.0"
   },
   "peerDependencies": {
     "@types/node": ">=22.13.0 <25"

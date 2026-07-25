@@ -1,4 +1,4 @@
-import type { Recorder } from "@agentifai/recorder";
+import type { Recorder } from "@agentifai-oss/recorder";
 
 export type PluginCapability =
   | "capture.model"

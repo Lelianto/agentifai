@@ -1,5 +1,5 @@
 {
-  "name": "@agentifai/openai",
+  "name": "@agentifai-oss/openai",
   "version": "0.1.0",
   "description": "OpenAI reference adapter for AgentifAI.",
   "type": "module",
@@ -39,7 +39,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@agentifai/plugin-api": "0.1.0",
-    "@agentifai/recorder": "0.1.0"
+    "@agentifai-oss/plugin-api": "0.1.0",
+    "@agentifai-oss/recorder": "0.1.0"
   }
 }

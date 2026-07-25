@@ -1,5 +1,5 @@
 {
-  "name": "@agentifai/recorder",
+  "name": "@agentifai-oss/recorder",
   "version": "0.1.0",
   "description": "TypeScript recorder SDK for AgentifAI.",
   "type": "module",
@@ -39,7 +39,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@agentifai/domain": "0.1.0"
+    "@agentifai-oss/domain": "0.1.0"
   },
   "peerDependencies": {
     "@types/node": ">=22.13.0 <25"

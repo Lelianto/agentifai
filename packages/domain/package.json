@@ -1,5 +1,5 @@
 {
-  "name": "@agentifai/domain",
+  "name": "@agentifai-oss/domain",
   "version": "0.1.0",
   "description": "Canonical event schema and projections for AgentifAI.",
   "type": "module",

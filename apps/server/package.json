@@ -1,5 +1,5 @@
 {
-  "name": "@agentifai/server",
+  "name": "@agentifai-oss/server",
   "version": "0.1.0",
   "description": "Fastify ingestion and query server for AgentifAI.",
   "type": "module",
@@ -38,10 +38,10 @@
     "access": "public"
   },
   "dependencies": {
-    "@agentifai/application": "0.1.0",
-    "@agentifai/domain": "0.1.0",
-    "@agentifai/recorder": "0.1.0",
-    "@agentifai/storage-sqlite": "0.1.0",
+    "@agentifai-oss/application": "0.1.0",
+    "@agentifai-oss/domain": "0.1.0",
+    "@agentifai-oss/recorder": "0.1.0",
+    "@agentifai-oss/storage-sqlite": "0.1.0",
     "@fastify/cors": "^11.1.0",
     "@fastify/websocket": "^11.2.0",
     "fastify": "^5.6.2"

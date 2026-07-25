@@ -1,10 +1,10 @@
 import { DatabaseSync } from "node:sqlite";
-import type { EventStore, ProjectionStore } from "@agentifai/application";
+import type { EventStore, ProjectionStore } from "@agentifai-oss/application";
 import type {
   AgentEvent,
   SessionSummary,
   TimelineItem,
-} from "@agentifai/domain";
+} from "@agentifai-oss/domain";
 
 export class SQLiteStore implements EventStore, ProjectionStore {
   private readonly db: DatabaseSync;

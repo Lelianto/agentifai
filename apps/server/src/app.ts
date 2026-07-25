@@ -2,10 +2,10 @@ import cors from "@fastify/cors";
 import websocket from "@fastify/websocket";
 import Fastify, { type FastifyInstance } from "fastify";
 import type { RawData, WebSocket } from "ws";
-import { AcceptEvents, QuerySessions } from "@agentifai/application";
-import { eventBatchSchema } from "@agentifai/domain";
-import { Redactor } from "@agentifai/recorder";
-import { SQLiteStore } from "@agentifai/storage-sqlite";
+import { AcceptEvents, QuerySessions } from "@agentifai-oss/application";
+import { eventBatchSchema } from "@agentifai-oss/domain";
+import { Redactor } from "@agentifai-oss/recorder";
+import { SQLiteStore } from "@agentifai-oss/storage-sqlite";
 
 export type ServerOptions = {
   databasePath?: string;

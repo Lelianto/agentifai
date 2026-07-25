@@ -1,9 +1,9 @@
-# @agentifai/cli
+# @agentifai-oss/cli
 
 Run and diagnose AgentifAI from the command line.
 
 ```bash
-npx @agentifai/cli dev
+npx @agentifai-oss/cli dev
 ```
 
 Commands:

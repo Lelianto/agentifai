@@ -5,7 +5,7 @@ AgentifAI uses Changesets and npm Trusted Publishing.
 ## One-time bootstrap
 
 1. Create or obtain access to the `agentifai` organization on npm.
-2. Sign in locally with an npm account that can publish `@agentifai/*`.
+2. Sign in locally with an npm account that can publish `@agentifai-oss/*`.
 3. Enable two-factor authentication for publishing.
 4. Run all release gates:
 
@@ -19,9 +19,9 @@ AgentifAI uses Changesets and npm Trusted Publishing.
 5. Review each package:
 
    ```bash
-   npm pack --dry-run --workspace @agentifai/domain
-   npm pack --dry-run --workspace @agentifai/recorder
-   npm pack --dry-run --workspace @agentifai/cli
+   npm pack --dry-run --workspace @agentifai-oss/domain
+   npm pack --dry-run --workspace @agentifai-oss/recorder
+   npm pack --dry-run --workspace @agentifai-oss/cli
    ```
 
 6. Bootstrap the unpublished packages using an authenticated maintainer:

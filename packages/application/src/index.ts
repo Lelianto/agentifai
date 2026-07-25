@@ -2,12 +2,12 @@ import type {
   AgentEvent,
   SessionSummary,
   TimelineItem,
-} from "@agentifai/domain";
+} from "@agentifai-oss/domain";
 import {
   agentEventSchema,
   projectSession,
   projectTimeline,
-} from "@agentifai/domain";
+} from "@agentifai-oss/domain";
 
 export type EventRejection = { eventId: string; code: string; path?: string };
 export type AcceptResult = {

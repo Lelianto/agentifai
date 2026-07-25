@@ -176,7 +176,7 @@ Open the local URL printed by the web development server.
 In a third terminal:
 
 ```bash
-npm --workspace @agentifai/example-openai-basic start
+npm --workspace @agentifai-oss/example-openai-basic start
 ```
 
 The example records a complete session with memory retrieval, prompt rendering, model usage, output, tokens, estimated cost, and a terminal session event.
@@ -184,7 +184,7 @@ The example records a complete session with memory retrieval, prompt rendering, 
 ## Instrument your first run
 
 ```ts
-import { createAgentifAI } from "@agentifai/recorder";
+import { createAgentifAI } from "@agentifai-oss/recorder";
 
 const agentifai = createAgentifAI({
   endpoint: "http://127.0.0.1:4319",
@@ -253,18 +253,18 @@ The recorder automatically:
 
 ### `createAgentifAI(options)`
 
-| Option            | Type                     | Default                 | Description                       |
-| ----------------- | ------------------------ | ----------------------- | --------------------------------- |
-| `serviceName`     | `string`                 | required                | Stable agent or service identity  |
-| `endpoint`        | `string`                 | `http://127.0.0.1:4319` | AgentifAI server URL              |
-| `producerId`      | `string`                 | `@agentifai/recorder`   | Event producer identity           |
-| `producerVersion` | `string`                 | `0.1.0`                 | Producer version                  |
-| `flushIntervalMs` | `number`                 | `1000`                  | Maximum normal batching delay     |
-| `maxBatchSize`    | `number`                 | `100`                   | Events sent per batch             |
-| `maxQueueSize`    | `number`                 | `10000`                 | In-memory event limit             |
-| `headers`         | `Record<string, string>` | `{}`                    | Additional ingestion headers      |
-| `transport`       | `Transport`              | HTTP transport          | Custom delivery adapter           |
-| `onDiagnostic`    | `(event) => void`        | —                       | SDK health and drop notifications |
+| Option            | Type                     | Default                   | Description                       |
+| ----------------- | ------------------------ | ------------------------- | --------------------------------- |
+| `serviceName`     | `string`                 | required                  | Stable agent or service identity  |
+| `endpoint`        | `string`                 | `http://127.0.0.1:4319`   | AgentifAI server URL              |
+| `producerId`      | `string`                 | `@agentifai-oss/recorder` | Event producer identity           |
+| `producerVersion` | `string`                 | `0.1.0`                   | Producer version                  |
+| `flushIntervalMs` | `number`                 | `1000`                    | Maximum normal batching delay     |
+| `maxBatchSize`    | `number`                 | `100`                     | Events sent per batch             |
+| `maxQueueSize`    | `number`                 | `10000`                   | In-memory event limit             |
+| `headers`         | `Record<string, string>` | `{}`                      | Additional ingestion headers      |
+| `transport`       | `Transport`              | HTTP transport            | Custom delivery adapter           |
+| `onDiagnostic`    | `(event) => void`        | —                         | SDK health and drop notifications |
 
 ### `recorder.session(metadata, operation)`
 
@@ -430,7 +430,7 @@ Plugins translate provider or framework lifecycle hooks into canonical recorder 
 
 ```ts
 const manifest = {
-  id: "@agentifai/example-provider",
+  id: "@agentifai-oss/example-provider",
   version: "0.1.0",
   pluginApi: ">=0.1 <0.2",
   kind: ["provider"],
@@ -696,7 +696,7 @@ import { something } from "../../packages/domain/src/internal";
 Use public workspace exports:
 
 ```ts
-import { agentEventSchema } from "@agentifai/domain";
+import { agentEventSchema } from "@agentifai-oss/domain";
 ```
 
 ## Testing
