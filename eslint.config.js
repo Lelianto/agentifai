@@ -8,6 +8,7 @@ export default tseslint.config(
       "**/.next/**",
       "**/node_modules/**",
       "apps/web/**",
+      "scripts/**",
       "eslint.config.js",
       "vitest.config.ts",
     ],
@@ -17,7 +18,9 @@ export default tseslint.config(
   {
     languageOptions: {
       parserOptions: {
-        projectService: true,
+        projectService: {
+          allowDefaultProject: ["packages/*/src/*.test.ts"],
+        },
         tsconfigRootDir: import.meta.dirname,
       },
     },

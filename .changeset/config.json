@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@3.1.2/schema.json",
+  "changelog": "@changesets/cli/changelog",
+  "commit": false,
+  "fixed": [],
+  "linked": [
+    [
+      "@agentifai/application",
+      "@agentifai/cli",
+      "@agentifai/domain",
+      "@agentifai/openai",
+      "@agentifai/plugin-api",
+      "@agentifai/recorder",
+      "@agentifai/server",
+      "@agentifai/storage-sqlite",
+      "@agentifai/telemetry"
+    ]
+  ],
+  "access": "public",
+  "baseBranch": "main",
+  "updateInternalDependencies": "patch",
+  "ignore": ["@agentifai/example-openai-basic"]
+}

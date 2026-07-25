@@ -1,8 +1,43 @@
 {
   "name": "@agentifai/telemetry",
   "version": "0.1.0",
+  "description": "OpenTelemetry mapping boundary for AgentifAI events.",
   "type": "module",
-  "exports": "./src/index.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -b",
+    "prepack": "npm run build"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lelianto/agentifai.git",
+    "directory": "packages/telemetry"
+  },
+  "homepage": "https://github.com/Lelianto/agentifai#readme",
+  "bugs": {
+    "url": "https://github.com/Lelianto/agentifai/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "dependencies": {
     "@agentifai/domain": "0.1.0"
   }

@@ -1,8 +1,42 @@
 {
   "name": "@agentifai/server",
   "version": "0.1.0",
-  "private": true,
+  "description": "Fastify ingestion and query server for AgentifAI.",
   "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/app.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/app.d.ts",
+      "import": "./dist/app.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "prepack": "npm run build"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lelianto/agentifai.git",
+    "directory": "apps/server"
+  },
+  "homepage": "https://github.com/Lelianto/agentifai#readme",
+  "bugs": {
+    "url": "https://github.com/Lelianto/agentifai/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "dependencies": {
     "@agentifai/application": "0.1.0",
     "@agentifai/domain": "0.1.0",
@@ -11,5 +45,8 @@
     "@fastify/cors": "^11.1.0",
     "@fastify/websocket": "^11.2.0",
     "fastify": "^5.6.2"
+  },
+  "peerDependencies": {
+    "@types/node": ">=22.13.0 <25"
   }
 }

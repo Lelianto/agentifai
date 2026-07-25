@@ -757,6 +757,7 @@ Error responses include a safe request identifier. Raw trace excerpts and stack 
 | [Contributing](./CONTRIBUTING.md)               | Contribution workflow and quality expectations             |
 | [Support](./SUPPORT.md)                         | Where to ask questions and report issues                   |
 | [Changelog](./CHANGELOG.md)                     | Notable release changes                                    |
+| [Publishing](./PUBLISHING.md)                   | npm bootstrap, trusted publishing, and release process     |
 
 ## Design principles
 

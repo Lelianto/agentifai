@@ -18,3 +18,5 @@ jobs:
       - run: npm --prefix apps/web ci
       - run: npm run check
       - run: npm run build
+      - run: npm run pack:check
+      - run: npm run test:consumer

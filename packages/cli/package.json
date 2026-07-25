@@ -1,0 +1,49 @@
+{
+  "name": "@agentifai/cli",
+  "version": "0.1.0",
+  "description": "Command-line interface for running and diagnosing AgentifAI.",
+  "type": "module",
+  "bin": {
+    "agentifai": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "prepack": "npm run build"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lelianto/agentifai.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/Lelianto/agentifai#readme",
+  "bugs": {
+    "url": "https://github.com/Lelianto/agentifai/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@agentifai/server": "0.1.0"
+  },
+  "peerDependencies": {
+    "@types/node": ">=22.13.0 <25"
+  }
+}
